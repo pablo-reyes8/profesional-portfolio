@@ -77,7 +77,7 @@ def test_particle_scene_avoids_invisible_and_empty_gpu_work() -> None:
 
     assert "queueMicrotask" in hero_particles
     assert "scene = createScene()" in ambient_particles
-    assert "if (!isVisible || !scene)" in ambient_particles
+    assert "if (!isVisible && !scene.isClickActive())" in ambient_particles
     assert "preserveDrawingBuffer" not in scene
     assert "Math.ceil(Math.sqrt(this.count))" in particles
 

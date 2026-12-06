@@ -40,7 +40,7 @@ I am particularly interested in transformer-based architectures, multimodal repr
 
 ### Massachusetts Institute of Technology — MITx  
 **MicroMasters Program in Statistics and Data Science**  
-*2025–Present*
+*2026*
 
 - Rigorous training in probability, statistics, data analysis, and machine learning.
 

@@ -118,8 +118,15 @@ function AmbientParticleBackground({ className, variant = "about" }: AmbientPart
     let frameId: number | null = null;
     let resizeFrameId: number | null = null;
 
+    // Off-screen, the loop keeps running only until a pending click shape has played out,
+    // so scrolling back never finds it half-finished.
     const animate = (): void => {
-      if (!isVisible || !scene) {
+      if (!scene) {
+        frameId = null;
+        return;
+      }
+      if (!isVisible && !scene.isClickActive()) {
+        scene.stop();
         frameId = null;
         return;
       }
@@ -192,12 +199,6 @@ function AmbientParticleBackground({ className, variant = "about" }: AmbientPart
           }
           scene.resume();
           startAnimation();
-        } else {
-          scene?.stop();
-          if (frameId !== null) {
-            window.cancelAnimationFrame(frameId);
-            frameId = null;
-          }
         }
       },
       { threshold: 0 }
@@ -206,10 +207,14 @@ function AmbientParticleBackground({ className, variant = "about" }: AmbientPart
     observer.observe(container);
 
     // A click anywhere in the section pulls nearby particles into a shape drawn from the
-    // shared pool, weighted by how crowded the spot is and where it sits on screen.
+    // shared pool, weighted by how crowded the spot is and where it sits on screen. Controls
+    // marked data-no-click-shape (the project category tabs) are left alone.
     const host = container.parentElement;
     const handlePointerDown = (event: PointerEvent): void => {
       if (!scene || event.button !== 0) {
+        return;
+      }
+      if (event.target instanceof Element && event.target.closest("[data-no-click-shape]")) {
         return;
       }
 

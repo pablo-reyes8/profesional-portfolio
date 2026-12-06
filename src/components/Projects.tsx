@@ -1028,7 +1028,7 @@ function Projects() {
         <div className="project-stage" ref={stageRef}>
           <AmbientParticleBackground className="projects-particles" variant="projects" />
 
-          <div className="project-stage-top">
+          <div className="project-stage-top" data-no-click-shape>
             <div className="project-tabs" role="tablist" aria-label={t("Project categories")}>
               {categories.map((category) => (
                 <button

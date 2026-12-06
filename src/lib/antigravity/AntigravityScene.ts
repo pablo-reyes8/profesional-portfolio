@@ -196,6 +196,15 @@ export class AntigravityScene {
     this.click.start = this.elapsed();
   }
 
+  /**
+   * True while a click shape is forming, holding, or its particles are still settling back
+   * (the release takes 3.2s, then the field needs about a second and a half to relax).
+   */
+  isClickActive(): boolean {
+    const age = this.elapsed() - this.click.start;
+    return age >= 0 && age < 4.8;
+  }
+
   /** Anchors in CSS pixels relative to the canvas; z is passed through untouched. */
   setAnchors(points: { x: number; y: number; z: number }[]): void {
     this.anchors = points.map((point) => {

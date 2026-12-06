@@ -247,16 +247,21 @@ const translations: Record<string, string> = {
   "Statistical Modeling": "Modelación estadística",
   "Reproducible Workflows": "Flujos reproducibles",
   "MicroMasters Program in Statistics and Data Science": "MicroMasters en Estadística y Ciencia de Datos",
-  "Rigorous training in probability, statistics, data analysis, and machine learning through the MITx MicroMasters sequence.":
-    "Formación rigurosa en probabilidad, estadística, análisis de datos y machine learning vía MITx.",
+  "Completed the MITx MicroMasters in Statistics and Data Science: probability, statistics, data analysis, and machine learning.":
+    "MicroMasters MITx en Estadística y Ciencia de Datos completado: probabilidad, estadística, análisis de datos y machine learning.",
+  "MicroMasters credential earned": "Credencial MicroMasters obtenida",
+  "MicroMasters Certificate": "Certificado MicroMasters",
+  "Machine Learning with Python": "Machine Learning con Python",
+  "Data Analysis": "Análisis de datos",
+  "Capstone Exam": "Examen final (Capstone)",
   "Mathematically rigorous MITx sequence around probability, statistics, data analysis, and machine learning.":
     "Secuencia MITx rigurosa en probabilidad, estadística, análisis de datos y machine learning.",
   "Built for statistical reasoning, computational inference, and modern data science methods.":
     "Diseñado para razonamiento estadístico, inferencia computacional y ciencia de datos moderna.",
   "Part of the MITx MicroMasters structure developed with IDSS.":
     "Parte del MicroMasters MITx desarrollado con IDSS.",
-  "Current coursework includes Probability and Fundamentals of Statistics, with emphasis on proof-based reasoning and applied inference.":
-    "Cursos actuales: Probabilidad y Fundamentos de Estadística, con énfasis en pruebas e inferencia aplicada.",
+  "Completed all four courses and the proctored capstone exam, earning the MicroMasters credential (General Track) in November 2026.":
+    "Completó los cuatro cursos y el examen final supervisado, obteniendo la credencial MicroMasters (General Track) en noviembre de 2026.",
   Probability: "Probabilidad",
   Statistics: "Estadística",
   "Fundamentals of Statistics": "Fundamentos de Estadística",

@@ -96,20 +96,25 @@ const education: EducationItem[] = [
     institution: "Massachusetts Institute of Technology — MITx",
     shortInstitution: "MITx",
     program: "MicroMasters Program in Statistics and Data Science",
-    period: "2026–Present",
+    period: "2026",
     start: 2026,
-    end: null,
-    summary: "Rigorous training in probability, statistics, data analysis, and machine learning through the MITx MicroMasters sequence.",
+    end: 2026.88,
+    summary: "Completed the MITx MicroMasters in Statistics and Data Science: probability, statistics, data analysis, and machine learning.",
+    highlight: "MicroMasters credential earned",
     details: [
       "Mathematically rigorous MITx sequence around probability, statistics, data analysis, and machine learning.",
       "Built for statistical reasoning, computational inference, and modern data science methods.",
       "Part of the MITx MicroMasters structure developed with IDSS.",
-      "Current coursework includes Probability and Fundamentals of Statistics, with emphasis on proof-based reasoning and applied inference."
+      "Completed all four courses and the proctored capstone exam, earning the MicroMasters credential (General Track) in November 2026."
     ],
-    focus: ["Probability", "Statistics", "Machine Learning"],
+    focus: ["Probability", "Statistics", "Machine Learning", "Data Analysis"],
     credentials: [
+      { label: "MicroMasters Certificate", href: "/certifications/mitx/micromasters-statistics-data-science.pdf" },
       { label: "Probability", href: "/certifications/mitx/probability.pdf" },
-      { label: "Fundamentals of Statistics", href: "/certifications/mitx/fundamentals-of-statistics.pdf" }
+      { label: "Fundamentals of Statistics", href: "/certifications/mitx/fundamentals-of-statistics.pdf" },
+      { label: "Machine Learning with Python", href: "/certifications/mitx/machine-learning-with-python.pdf" },
+      { label: "Data Analysis", href: "/certifications/mitx/data-analysis.pdf" },
+      { label: "Capstone Exam", href: "/certifications/mitx/capstone-exam.pdf" }
     ],
     logo: "/logos/logo-mit.png",
     logoOnInk: true
