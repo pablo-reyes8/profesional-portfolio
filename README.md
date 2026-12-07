@@ -1,4 +1,4 @@
-# 🚀 Pablo Reyes - Professional Portfolio
+# Pablo Reyes - Professional Portfolio
 
 Welcome to my interactive portfolio. A modern and visually stunning website where I showcase my projects, skills, and expertise in **Machine Learning, Data Science, and Software Engineering**.
 
