@@ -4,6 +4,7 @@
 
 .about-section,
 .projects-section,
+.research-section,
 .experience-section,
 .formation-section,
 .contact-section {
@@ -40,6 +41,7 @@
 
 .about-container,
 .projects-container,
+.research-container,
 .experience-container,
 .formation-container,
 .contact-container {
@@ -94,6 +96,7 @@
 @media (max-width: 900px) {
   .about-section,
   .projects-section,
+  .research-section,
   .experience-section,
   .formation-section,
   .contact-section {
@@ -1360,6 +1363,411 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   Research: a map with one line. Each paper is a stop on it, alternating above and below;
+   the particle field draws the links between the stops. Choosing a stop opens it in the
+   reader underneath, so the section stays one screen tall.
+   ========================================================================== */
+
+.research-section {
+  padding-bottom: calc(var(--section-space) * 0.5);
+}
+
+/* Ten tracks: stops above take three or four, stops below sit between them. */
+.research-map {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: auto 5rem auto;
+  column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  margin: clamp(3.5rem, 6vw, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research-stop {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.research-stop.is-above {
+  grid-row: 1;
+  align-self: end;
+}
+
+.research-stop.is-below {
+  grid-row: 3;
+  align-self: start;
+}
+
+.research-stop:nth-child(1) { grid-column: 1 / 4; justify-content: flex-start; }
+.research-stop:nth-child(2) { grid-column: 2 / 6; justify-content: center; }
+.research-stop:nth-child(3) { grid-column: 4 / 8; justify-content: center; }
+.research-stop:nth-child(4) { grid-column: 6 / 10; justify-content: center; }
+.research-stop:nth-child(5) { grid-column: 8 / 11; justify-content: flex-end; }
+
+/* Each paper is a small sheet with a folded corner, hung from its node by a stem. */
+.research-stop-button {
+  --sheet-border: var(--color-border);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 17.5rem);
+  padding: 1rem 1.15rem 0.85rem;
+  border: 1px solid var(--sheet-border);
+  border-radius: var(--radius);
+  background: var(--ground);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 20, 0.04),
+    0 14px 30px -20px rgba(17, 17, 20, 0.32);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 220ms ease,
+    box-shadow 320ms var(--ease-out);
+}
+
+.research-stop-button::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-bottom-left-radius: 2px;
+  background: linear-gradient(225deg, var(--ground) 50%, var(--surface-2) 50%);
+  box-shadow: -1px 1px 0 var(--sheet-border);
+  transition: box-shadow 220ms ease;
+}
+
+.research-stop-button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 2.2rem;
+  background: var(--sheet-border);
+  transition: background-color 220ms ease;
+}
+
+.research-stop.is-above .research-stop-button::after {
+  top: 100%;
+}
+
+.research-stop.is-below .research-stop-button::after {
+  bottom: 100%;
+}
+
+.research-stop-button:hover {
+  --sheet-border: rgba(17, 17, 20, 0.22);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 20, 0.05),
+    0 20px 38px -20px rgba(17, 17, 20, 0.4);
+}
+
+.research-stop.is-selected .research-stop-button {
+  --sheet-border: var(--accent);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 20, 0.05),
+    0 22px 40px -22px rgba(179, 19, 43, 0.45);
+}
+
+.research-stop-venue {
+  padding-right: 0.75rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: color 220ms ease;
+}
+
+.research-stop-title {
+  margin-top: 0.4rem;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+  transition: color 220ms ease;
+}
+
+.research-stop-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--color-border);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.research-stop.is-selected .research-stop-title,
+.research-stop.is-selected .research-stop-venue {
+  color: var(--accent);
+}
+
+.research-year {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The node sits on the line, at the end of the stem. */
+.research-node {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.research-stop.is-above .research-node {
+  bottom: -2.5rem;
+}
+
+.research-stop.is-below .research-node {
+  top: -2.5rem;
+}
+
+.research-node::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--ground);
+  transform: translate(-50%, -50%);
+  transition:
+    transform 320ms var(--ease-out),
+    background-color 220ms ease;
+}
+
+.research-stop-button:hover .research-node::before {
+  transform: translate(-50%, -50%) scale(1.35);
+}
+
+.research-stop.is-selected .research-node::before {
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+/* Reader */
+.research-reader {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.research-reader-body {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  column-gap: var(--col-gap);
+  padding-top: clamp(2rem, 3.4vw, 2.75rem);
+  animation: research-reader-in 520ms var(--ease-out);
+}
+
+@keyframes research-reader-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+.research-reader-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.research-reader-lead p {
+  margin: 0;
+}
+
+.research-reader-venue {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: var(--step-small);
+}
+
+.research-reader-venue strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.research-reader-venue span {
+  color: var(--muted);
+}
+
+.research-reader-title {
+  max-width: 24ch;
+  margin: 1.1rem 0 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--step-title);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.research-reader-lead .research-byline {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.research-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.5rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: var(--step-small);
+  font-weight: 600;
+  transition:
+    background-color 220ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.research-link:hover {
+  background: var(--accent);
+}
+
+.research-link:active {
+  transform: scale(0.97);
+}
+
+.research-link-kind {
+  padding: 0.05rem 0.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.research-arrow {
+  transition: transform 220ms var(--ease-out);
+}
+
+.research-link:hover .research-arrow {
+  transform: translate(2px, -2px);
+}
+
+.research-reader-text p {
+  margin: 0;
+}
+
+.research-finding {
+  max-width: 34ch;
+  color: var(--ink);
+  font-size: var(--step-statement);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.research-reader-text .research-abstract {
+  max-width: 66ch;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.research-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research-methods li {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface-strong);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.research-reader-text .research-jel {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.research-jel span {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Narrow screens: the line turns and runs down a rail beside the stops. */
+@media (max-width: 900px) {
+  .research-map {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 0.85rem;
+    padding-left: 1.9rem;
+  }
+
+  .research-map .research-stop:nth-child(n) {
+    grid-row: auto;
+    grid-column: 1;
+    justify-content: flex-start;
+  }
+
+  .research-map .research-stop-button {
+    width: 100%;
+  }
+
+  .research-map .research-stop .research-stop-button::after {
+    top: 1.35rem;
+    bottom: auto;
+    left: auto;
+    right: 100%;
+    width: 1.35rem;
+    height: 1px;
+  }
+
+  .research-map .research-stop .research-node {
+    top: 1.35rem;
+    bottom: auto;
+    left: -1.35rem;
+  }
+
+  .research-reader-body {
+    grid-template-columns: 1fr;
+    row-gap: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-reader-body,
+  .research-node::before {
+    transition: none;
+    animation: none;
   }
 }
 

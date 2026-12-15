@@ -677,6 +677,77 @@ Object.assign(translations, {
   "FastAPI feature and segmentation server": "Servidor FastAPI de features y segmentación"
 });
 
+Object.assign(translations, {
+  Research: "Investigación",
+  "Research papers": "Artículos de investigación",
+  "Working papers and preprints on central banking, household credit, networks, and macro-finance.":
+    "Documentos de trabajo y preprints sobre banca central, crédito de los hogares, redes y macrofinanzas.",
+  Abstract: "Resumen",
+  Methods: "Métodos",
+  "English and Spanish": "En inglés y español",
+  "Written in Spanish": "Escrito en español",
+  "Read at Banco de la República": "Leer en el Banco de la República",
+  "Read on Zenodo": "Leer en Zenodo",
+  "View poster": "Ver póster",
+  "Read in the bulletin": "Leer en el boletín",
+  Preprint: "Preprint",
+  "Working paper": "Documento de trabajo",
+  Bulletin: "Boletín",
+  Poster: "Póster",
+  "Bulletin · AI Applied to Economics": "Boletín · IA aplicada a la economía",
+
+  "Pushed Out and Bidding Back: Real-Time Feedback in Multi-Unit Auctions":
+    "Desplazados y pujando de nuevo: retroalimentación en tiempo real en subastas multiunidad",
+  "Dealers pushed out of full allocation become 22 percentage points more likely to lower their rate within 20 seconds.":
+    "Los intermediarios desplazados de la asignación completa tienen 22 puntos porcentuales más de probabilidad de reducir su tasa en los 20 segundos siguientes.",
+  "Central bank auction platforms often let bidders revise their bids and tell them, in real time, whether their bid is inside the cutoff. Using second-by-second order books from Colombia's 2014 uniform-price dollar purchase auctions and a regression discontinuity at the allocation frontier, we find that displaced dealers cut their rate mostly when it sits above the spot rate or they are long in dollars, and their cuts lower the price. What the platform shows matters more than how fast it shows it.":
+    "Las plataformas de subasta de los bancos centrales suelen permitir que los participantes modifiquen sus posturas y les informan, en tiempo real, si su postura está dentro del punto de corte. Con los libros de órdenes, segundo a segundo, de las subastas de compra de dólares a precio uniforme de 2014 en Colombia y una regresión discontinua en la frontera de asignación, encontramos que los intermediarios desplazados recortan su tasa sobre todo cuando está por encima de la tasa de contado o tienen posiciones largas en dólares, y sus recortes reducen el precio. Lo que muestra la plataforma importa más que la rapidez con que lo muestra.",
+  "Regression discontinuity": "Regresión discontinua",
+  "Order-book data": "Libros de órdenes",
+  "Auction design": "Diseño de subastas",
+  "FX intervention": "Intervención cambiaria",
+
+  "The Hierarchy of Household Default: Products and Creditors":
+    "La jerarquía del incumplimiento de los hogares: productos y acreedores",
+  "When a borrower leaves formal employment, personal loans fall behind first: 30-day delinquency rises 1.1 points more than on cards and 1.4 more than on mortgages.":
+    "Cuando un deudor deja el empleo formal, el crédito de consumo es el primero en caer: la mora de 30 días aumenta 1,1 puntos más que en tarjetas y 1,4 más que en hipotecas.",
+  "Which debts fall behind when a borrower leaves formal employment? Linking Colombian payroll and credit records, we compare mortgages, personal loans, and credit cards held by the same borrower. Card and mortgage responses are statistically indistinguishable, and the loan–card gap widens with losses in formal earnings. It averages 1.6 points when different lenders hold the two accounts and 0.5 points when one lender holds both: the delinquency hierarchy varies with how debts are distributed across creditors.":
+    "¿Qué deudas entran en mora cuando un deudor deja el empleo formal? Al vincular registros de nómina y de crédito de Colombia, comparamos el crédito hipotecario, el de consumo y la tarjeta de crédito de un mismo deudor. Las respuestas de tarjetas e hipotecas son estadísticamente indistinguibles, y la brecha entre consumo y tarjetas se amplía con las pérdidas de ingresos formales. En promedio es de 1,6 puntos cuando las cuentas están en entidades distintas y de 0,5 cuando una misma entidad tiene ambas: la jerarquía de la mora varía según cómo se distribuyen las deudas entre acreedores.",
+  "Administrative microdata": "Microdatos administrativos",
+  "Within-borrower design": "Diseño intra-deudor",
+  "Household credit": "Crédito de los hogares",
+  "Payroll records": "Registros de nómina",
+
+  "On Colombia's input–output network, letting only some links transmit each round reorders the middle of the centrality ranking; retention explains 58% of that reordering.":
+    "En la red insumo-producto de Colombia, dejar que solo algunos enlaces transmitan en cada ronda reordena la mitad del ranking de centralidad; la retención explica el 58 % de ese reordenamiento.",
+  "Resolvent centralities assume every observed link transmits at every step. We study propagation where only a random subset of links is active each round, impulses persist, and nodes may saturate. The annealed operator governs expected propagation exactly and factorizes into emitter-level retention and within-row reallocation; a link-level second-moment operator orders quenched, annealed, and second-moment growth rates, admitting an intermittent regime with finite mean and divergent variance. Across 79 OECD input–output tables, retention is the dominant channel in every economy.":
+    "Las centralidades resolventes suponen que cada enlace observado transmite en cada paso. Estudiamos una propagación en la que solo un subconjunto aleatorio de enlaces está activo en cada ronda, los impulsos persisten y los nodos pueden saturarse. El operador recocido gobierna exactamente la propagación esperada y se factoriza en retención por emisor y reasignación dentro de cada fila; un operador de segundo momento a nivel de enlace ordena las tasas de crecimiento templada, recocida y de segundo momento, y admite un régimen intermitente con media finita y varianza divergente. En 79 tablas insumo-producto de la OCDE, la retención es el canal dominante en todas las economías.",
+  "Stochastic processes": "Procesos estocásticos",
+  "Random matrices": "Matrices aleatorias",
+  "Network centrality": "Centralidad en redes",
+  "Input–output tables": "Tablas insumo-producto",
+
+  "Under the Fed's Shadow: Colombia's Macro Vulnerability to U.S. Rate Shocks":
+    "Bajo la sombra de la Fed: vulnerabilidad macro colombiana ante choques de tasas en EE. UU.",
+  "A rise in the U.S. 5-year yield lifts TES yields and the policy rate and depreciates the peso: monetary autonomy is bounded and the exchange-rate channel dominates.":
+    "Un alza en el rendimiento a 5 años de EE. UU. eleva los TES y la tasa de política y deprecia el peso: la autonomía monetaria es acotada y domina el canal cambiario.",
+  "How do U.S. yield-curve shocks reach a small open economy? A structural Bayesian VAR with agnostic sign restrictions, derived from an IS–LM–BP scheme calibrated to Colombia, traces a 5-year Treasury shock through TES yields, the exchange rate, inflation, the policy rate, and unemployment. Rate effects fade within 18–24 months, the policy rate peaks after 6–8 months, and local projections reproduce the signs and timing of the impulse responses.":
+    "¿Cómo llegan los choques de la curva de rendimientos de EE. UU. a una economía pequeña y abierta? Un VAR bayesiano estructural con restricciones de signo agnósticas, derivadas de un esquema IS–LM–BP calibrado a Colombia, sigue un choque al bono del Tesoro a 5 años a través de los TES, el tipo de cambio, la inflación, la tasa de política y el desempleo. Los efectos en tasas se disipan en 18–24 meses, la tasa de política alcanza su pico a los 6–8 meses y las proyecciones locales replican los signos y la dinámica de las respuestas impulso.",
+  "Structural BVAR": "BVAR estructural",
+  "Sign restrictions": "Restricciones de signo",
+  "Local projections": "Proyecciones locales",
+  "International spillovers": "Spillovers internacionales",
+
+  "From Data to Destinations: A Machine Learning Approach to Estimating Foreign Tourism in Colombia":
+    "De datos a destinos: un enfoque de machine learning para estimar el turismo extranjero en Colombia",
+  "XGBoost beats classical econometric models at forecasting monthly foreign arrivals across Colombia's 81 main cities, and LIME shows what drives each forecast.":
+    "XGBoost supera a los modelos econométricos clásicos al predecir la llegada mensual de turistas extranjeros a las 81 principales ciudades de Colombia, y LIME muestra qué impulsa cada predicción.",
+  "Traditional econometric methods struggle with the nonlinear, interrelated dynamics of tourism panel data. Comparing machine learning techniques to predict monthly foreign tourists in Colombia's 81 main cities, XGBoost performs best; instead of stopping at a black box, a LIME analysis interprets each variable's influence, giving cities a sharper tool for planning tourism strategy.":
+    "Los métodos econométricos tradicionales tienen dificultades con las dinámicas no lineales e interrelacionadas de los datos panel de turismo. Al comparar técnicas de machine learning para predecir los turistas extranjeros mensuales en las 81 principales ciudades de Colombia, XGBoost obtiene el mejor desempeño; en lugar de quedarse en una caja negra, un análisis LIME interpreta la influencia de cada variable y da a las ciudades una herramienta más precisa para planear su estrategia turística.",
+  "Panel data": "Datos panel",
+  Forecasting: "Pronóstico"
+});
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("en");
 

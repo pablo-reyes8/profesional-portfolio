@@ -7,6 +7,7 @@ import Formation from "./components/Formation";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
+import Research from "./components/Research";
 import { LanguageProvider } from "./i18n";
 
 function App() {
@@ -46,7 +47,7 @@ function App() {
         getComputedStyle(document.documentElement).getPropertyValue("--navbar-height")
       ) || 64;
       const sectionContent = target.querySelector<HTMLElement>(
-        ".about-container, .projects-container, .experience-container, .formation-container, .contact-container"
+        ".about-container, .projects-container, .research-container, .experience-container, .formation-container, .contact-container"
       );
       const scrollTarget = sectionContent || target;
       const targetTop =
@@ -132,6 +133,7 @@ function App() {
         <Hero />
         <About />
         <Projects />
+        <Research />
         <Experience />
         <Formation />
         <Contact />

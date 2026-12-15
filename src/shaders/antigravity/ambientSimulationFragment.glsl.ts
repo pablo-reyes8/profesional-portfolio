@@ -12,6 +12,7 @@ import { simplexNoise } from "./noise.glsl";
  *   About        differential orbit with spiral arms
  *   Projects     four flowing ribbons drifting right
  *   Experience   a double helix with rungs that swells at each role
+ *   Research     a citation graph: a node at each paper, links streaming between them
  *   Education    a breathing normal distribution
  *   Contact      dashed elliptical orbits around the form
  *
@@ -27,7 +28,8 @@ export const ambientSimulationFragmentShader = (
   const isContact = layout === "contact-field";
   const isExperience = layout === "experience-stream";
   const isFormation = layout === "formation-bands";
-  const isAbout = !isProjects && !isContact && !isExperience && !isFormation;
+  const isResearch = layout === "research-network";
+  const isAbout = !isProjects && !isContact && !isExperience && !isFormation && !isResearch;
 
   const shape = isProjects
     ? `
@@ -86,6 +88,40 @@ export const ambientSimulationFragmentShader = (
   float tall = 210.0 * uUnitsPerPx * (0.94 + 0.06 * sin(uTime * 0.15));
   vec2 shapePos = vec2(halfW * 0.15 + g * sigma, HALF_H - 18.0 * uUnitsPerPx - h4 * pdf * tall);
   float shapeFade = 1.1;
+`
+    : isResearch
+    ? `
+  // A citation graph. Each paper is a node (the anchors); every paper links to the next one
+  // and to the one after it. Particles cluster at the nodes and line the links, and a slow
+  // pulse of light travels along each link. With fewer than two anchors it stays a field.
+  float onShape = step(h1, 0.36) * step(1.5, uAnchorCount);
+  float count = max(uAnchorCount, 2.0);
+  float isNode = step(h2, 0.34);
+
+  float nextLinks = count - 1.0;
+  float edge = floor(h3 * (nextLinks + max(count - 2.0, 0.0)));
+  float from = edge < nextLinks ? edge : edge - nextLinks;
+  float to = edge < nextLinks ? from + 1.0 : from + 2.0;
+  vec2 a = anchorAt(from);
+  vec2 b = anchorAt(to);
+  vec2 dir = b - a;
+  vec2 normal = normalize(vec2(-dir.y, dir.x) + 0.00001);
+  // Particles keep their place along a link and only shimmer, so nothing wraps or streaks.
+  float t = clamp(h4 + 0.025 * sin(uTime * 0.25 + h5 * 6.2831853), 0.0, 1.0);
+  float side = edge < nextLinks ? 1.0 : -1.0;
+  // On narrow screens the nodes sit in a thin rail beside the text, so links bow far less.
+  float bowScale = uAspect > 1.1 ? 1.0 : 0.2;
+  float bow = sin(t * 3.14159265) * length(dir) * (edge < nextLinks ? 0.04 : 0.055) * side * bowScale;
+  vec2 onEdge = mix(a, b, t) + normal * (bow + (h6 - 0.5) * 5.0 * uUnitsPerPx);
+  float pulse = exp(-pow((t - fract(uTime * 0.05 + edge * 0.29)) * 8.0, 2.0));
+
+  float nodeIndex = floor(h3 * count);
+  float radius = sqrt(h4) * (uAspect > 1.1 ? 15.0 : 10.0) * uUnitsPerPx * (0.92 + 0.08 * sin(uTime * 0.5 + nodeIndex * 1.7));
+  float around = h5 * 6.2831853 + uTime * 0.04;
+  vec2 onNode = anchorAt(nodeIndex) + vec2(cos(around), sin(around)) * radius;
+
+  vec2 shapePos = mix(onEdge, onNode, isNode);
+  float shapeFade = mix((edge < nextLinks ? 0.6 : 0.4) + 0.85 * pulse, 1.3, isNode);
 `
     : isContact
     ? `
@@ -207,6 +243,17 @@ vec2 rotate2(vec2 v, float a) {
   float s = sin(a);
   float c = cos(a);
   return vec2(c * v.x - s * v.y, s * v.x + c * v.y);
+}
+
+// Anchor by index. Fragment shaders may only index uniform arrays with a loop counter.
+vec2 anchorAt(float index) {
+  vec2 point = vec2(0.0);
+  for (int i = 0; i < 8; i++) {
+    if (float(i) == index) {
+      point = uAnchors[i].xy;
+    }
+  }
+  return point;
 }
 
 // Fractions of the canvas (-1..1 on each axis) to simulation units.

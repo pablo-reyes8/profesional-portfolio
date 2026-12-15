@@ -8,7 +8,8 @@ export interface AntigravitySceneOptions {
     | "project-tall-ribbons"
     | "contact-field"
     | "experience-stream"
-    | "formation-bands";
+    | "formation-bands"
+    | "research-network";
   particlesScale?: number;
   density?: number;
   alpha?: number;

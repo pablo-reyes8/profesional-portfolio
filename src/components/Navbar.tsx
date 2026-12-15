@@ -13,6 +13,7 @@ function Navbar() {
       <nav className="navbar-links" aria-label={t("Main navigation")}>
         <a href="#about">{t("About")}</a>
         <a href="#projects">{t("Projects")}</a>
+        <a href="#research">{t("Research")}</a>
         <a href="#experience">{t("Experience")}</a>
         <a href="#formation">{t("Education")}</a>
         <a href="#contact">{t("Contact")}</a>

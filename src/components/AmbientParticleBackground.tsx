@@ -6,7 +6,7 @@ interface AmbientParticleBackgroundProps {
   variant?: AmbientVariant;
 }
 
-type AmbientVariant = "about" | "projects" | "projectsTall" | "experience" | "experienceLight" | "formation" | "contact";
+type AmbientVariant = "about" | "projects" | "projectsTall" | "experience" | "experienceLight" | "formation" | "research" | "contact";
 
 // Click shapes, indices matching the ambient shader:
 const SHAPE = {
@@ -45,6 +45,7 @@ const sectionAffinity: Record<AmbientVariant, number[]> = {
   experience: [SHAPE.regression, SHAPE.rings],
   experienceLight: [SHAPE.regression, SHAPE.rings],
   formation: [SHAPE.bell, SHAPE.histogram],
+  research: [SHAPE.network, SHAPE.regression],
   contact: [SHAPE.spark, SHAPE.atom]
 };
 
@@ -151,6 +152,8 @@ function AmbientParticleBackground({ className, variant = "about" }: AmbientPart
             ? "contact-field"
             : variant === "formation"
             ? "formation-bands"
+            : variant === "research"
+            ? "research-network"
             : variant === "experience" || variant === "experienceLight"
             ? "experience-stream"
             : variant === "projectsTall"
@@ -159,10 +162,10 @@ function AmbientParticleBackground({ className, variant = "about" }: AmbientPart
               ? "project-ribbons"
               : "field",
         interactive: false,
-        density: variant === "contact" ? 190 : variant === "formation" ? 205 : variant === "experience" ? 265 : variant === "experienceLight" ? 215 : variant === "projectsTall" ? 275 : variant === "projects" ? 195 : 215,
-        particlesScale: variant === "contact" ? 1.32 : variant === "formation" ? 0.9 : variant === "experience" ? 0.9 : variant === "experienceLight" ? 0.84 : variant === "projectsTall" ? 1.31 : variant === "projects" ? 1.24 : 1.02,
-        alpha: variant === "contact" ? 1.28 : variant === "formation" ? 1.5 : variant === "experience" ? 1.84 : variant === "experienceLight" ? 1.66 : variant === "projectsTall" ? 1.42 : variant === "projects" ? 1.26 : 1.3,
-        colorFloor: variant === "contact" ? 0.44 : variant === "formation" ? 0.42 : variant === "experience" ? 0.88 : variant === "experienceLight" ? 0.82 : variant === "projectsTall" ? 0.34 : variant === "projects" ? 0.3 : 0,
+        density: variant === "research" ? 175 : variant === "contact" ? 190 : variant === "formation" ? 205 : variant === "experience" ? 265 : variant === "experienceLight" ? 215 : variant === "projectsTall" ? 275 : variant === "projects" ? 195 : 215,
+        particlesScale: variant === "research" ? 1.08 : variant === "contact" ? 1.32 : variant === "formation" ? 0.9 : variant === "experience" ? 0.9 : variant === "experienceLight" ? 0.84 : variant === "projectsTall" ? 1.31 : variant === "projects" ? 1.24 : 1.02,
+        alpha: variant === "research" ? 1.42 : variant === "contact" ? 1.28 : variant === "formation" ? 1.5 : variant === "experience" ? 1.84 : variant === "experienceLight" ? 1.66 : variant === "projectsTall" ? 1.42 : variant === "projects" ? 1.26 : 1.3,
+        colorFloor: variant === "research" ? 0.38 : variant === "contact" ? 0.44 : variant === "formation" ? 0.42 : variant === "experience" ? 0.88 : variant === "experienceLight" ? 0.82 : variant === "projectsTall" ? 0.34 : variant === "projects" ? 0.3 : 0,
         pixelRatio: variant === "experienceLight" ? 1.5 : undefined,
         colors:
           variant === "formation"
@@ -175,6 +178,12 @@ function AmbientParticleBackground({ className, variant = "about" }: AmbientPart
             ? {
                 color1: "#9b1230",
                 color2: "#ef3c2d",
+                color3: "#ffb21c"
+              }
+            : variant === "research"
+            ? {
+                color1: "#24090f",
+                color2: "#b3132b",
                 color3: "#ffb21c"
               }
             : variant === "projects" || variant === "projectsTall" || variant === "contact"
@@ -225,7 +234,7 @@ function AmbientParticleBackground({ className, variant = "about" }: AmbientPart
     };
     host?.addEventListener("pointerdown", handlePointerDown);
 
-    // Elements marked data-field-anchor (the Experience roles) become points the background
+    // Elements marked data-field-anchor (the Experience roles, the Research papers) become points the background
     // grows toward: y from [data-anchor-y], x from [data-anchor-x].
     const measureAnchors = (): void => {
       if (!scene || !host) {
@@ -246,6 +255,19 @@ function AmbientParticleBackground({ className, variant = "about" }: AmbientPart
         });
       scene.setAnchors(anchors);
     };
+    // Anchors inside a sideways track (Research on narrow screens) move when it scrolls.
+    let anchorFrameId: number | null = null;
+    const handleHostScroll = (): void => {
+      if (anchorFrameId !== null) {
+        return;
+      }
+      anchorFrameId = window.requestAnimationFrame(() => {
+        anchorFrameId = null;
+        measureAnchors();
+      });
+    };
+    host?.addEventListener("scroll", handleHostScroll, { capture: true, passive: true });
+
     const anchorTimer = window.setInterval(() => {
       if (isVisible) {
         measureAnchors();
@@ -271,6 +293,10 @@ function AmbientParticleBackground({ className, variant = "about" }: AmbientPart
 
     return () => {
       host?.removeEventListener("pointerdown", handlePointerDown);
+      host?.removeEventListener("scroll", handleHostScroll, { capture: true });
+      if (anchorFrameId !== null) {
+        window.cancelAnimationFrame(anchorFrameId);
+      }
       window.clearInterval(anchorTimer);
       observer.disconnect();
       resizeObserver.disconnect();
